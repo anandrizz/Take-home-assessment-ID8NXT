@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@utility shadow-surface {
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 6px 16px -2px rgba(15, 23, 42, 0.06);
+}
+
+:root {
+  --background: #f5f6f8;
+  --foreground: #18181b;
+  --surface: #fff;
+  --border: #e4e4e7;
+  --muted: #686976;
+  --accent: #245fff;
+  --grid: #eeeef1;
+  --chart-blue: #265bff;
+  --chart-red: #ef233c;
+  --color-slate-50: #f8f9fa;
+  --color-slate-100: #f0f1f3;
+  --color-slate-200: var(--border);
+  --color-slate-400: #82838f;
+  --color-slate-500: var(--muted);
+  --color-slate-600: #525461;
+  --color-slate-700: #383946;
+  --color-slate-800: #292a35;
+  --color-slate-900: var(--foreground);
+  --color-blue-600: var(--accent);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101114;
+  --surface: #191b20;
+  --foreground: #f5f6fa;
+  --border: #30333c;
+  --muted: #abb0be;
+  --accent: #85abff;
+  --grid: #2c3038;
+  --chart-blue: #719cff;
+  --chart-red: #ff6275;
+  --color-white: var(--surface);
+  --color-slate-50: #202329;
+  --color-slate-100: #292d35;
+  --color-slate-300: #696e78;
+  --color-slate-400: #999faf;
+  --color-slate-600: #bfc4d1;
+  --color-slate-700: #d1d5df;
+  --color-slate-800: #e0e3ea;
+  --color-slate-950: #fff;
+  --color-blue-50: #142849;
+  --color-blue-100: #1d355d;
+  --color-blue-200: #334c79;
+  --color-blue-300: #4b72ab;
+  --color-blue-700: #94b8ff;
+  --color-blue-800: #bcd5ff;
+  --color-emerald-50: #0e3229;
+  --color-emerald-200: #1b5848;
+  --color-emerald-600: #55d5ac;
+  --color-emerald-700: #79eac7;
+  --color-red-50: #3d2129;
+  --color-red-200: #743040;
+  --color-red-600: #ff808e;
+  --color-red-700: #ff9da9;
+  --color-red-900: #ffccd0;
+  --color-amber-50: #392c19;
+  --color-amber-200: #64461c;
+  --color-amber-600: #ffba58;
+  --color-amber-700: #ffd08e;
+}
+
+:root:not([data-theme="dark"]) .dark-only,
+:root[data-theme="dark"] .light-only {
+  display: none;
+}
+
+@layer components {
+  .dashboard-width {
+    width: min(100% - 2rem, 84.25rem);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .dashboard-width {
+      width: min(93.6%, 84.25rem);
+    }
+  }
+
+  .nav-icon {
+    @apply inline-grid size-9 place-items-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-900;
+  }
+
+  .nav-current,
+  .nav-icon[aria-current="page"] {
+    background: var(--foreground);
+    color: var(--surface);
+  }
+
+  .panel-heading {
+    @apply border-b border-slate-100 px-5 py-[15px];
+  }
+
+  .panel-heading h2 {
+    @apply text-sm font-semibold tracking-tight;
+  }
+
+  .panel-heading p {
+    @apply text-xs text-slate-500;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  button:enabled {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  :is(button, a):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  :is(button, a, input) {
+    scroll-margin-block: 4.5rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(main, aside, .sticky) button:enabled:not(:focus-visible) {
+    transition:
+      transform 120ms var(--ease-out),
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease;
+  }
+
+  :is(main, aside, .sticky) button:enabled:active:not(:focus-visible) {
+    transform: scale(0.97);
+  }
+
+  :is(
+    [data-radix-popper-content-wrapper] [role="listbox"],
+    [aria-label="Navigation menu"]
+  ) {
+    transform-origin: var(
+      --radix-select-content-transform-origin,
+      var(--radix-popover-content-transform-origin)
+    );
+    transition:
+      opacity 150ms var(--ease-out),
+      transform 150ms var(--ease-out);
+  }
+
+  @starting-style {
+    [data-radix-popper-content-wrapper]
+      :is([role="listbox"], [aria-label="Navigation menu"]):not(:has(:focus-visible)) {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
